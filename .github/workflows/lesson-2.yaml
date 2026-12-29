@@ -5,6 +5,19 @@ on:
     branches:
       - lesson-2
 jobs:
+  unit_test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.8'
+      - name: Run unit tests
+        run: |
+          coverage run -m --source=./hangry_api pytest
+          coverage report
+        working-directory: backend
   deploy:
     runs-on: ubuntu-latest
     defaults:
