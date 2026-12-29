@@ -16,7 +16,7 @@ jobs:
       - name: Install dependencies
         run: |
           pip install -r requirements.txt
-          pip install pytest coverage
+          pip install pytest coverage django-mock-queries
         working-directory: backend/hangry_api
       - name: Run unit tests
         run: |
